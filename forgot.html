@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password - Usman Bello</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-box">
+    <h2>Forgot Password</h2>
+    <form onsubmit="resetPassword(event)">
+      <input type="email" id="resetEmail" placeholder="Enter your email" required>
+      <button type="submit">Reset Password</button>
+    </form>
+    <p><a href="login.html">Back to Login</a></p>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR-API-KEY",
+      authDomain: "YOUR-PROJECT-ID.firebaseapp.com",
+      projectId: "YOUR-PROJECT-ID",
+      storageBucket: "YOUR-PROJECT-ID.appspot.com",
+      messagingSenderId: "YOUR-SENDER-ID",
+      appId: "YOUR-APP-ID"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function resetPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById("resetEmail").value;
+
+      auth.sendPasswordResetEmail(email)
+        .then(() => {
+          alert("📩 Reset link sent to your email!");
+        })
+        .catch(error => alert("❌ " + error.message));
+    }
+  </script>
+</body>
+</html>
